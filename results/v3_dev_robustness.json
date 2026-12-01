@@ -1,0 +1,75 @@
+{
+ "forecast_oos_r2": {
+  "09:30 forecast only": 0.529,
+  "with opening range": 0.559
+ },
+ "coverage_85": {
+  "up": 0.853,
+  "down": 0.857
+ },
+ "candidate": {
+  "days": 2854,
+  "trades": 2854,
+  "total_usd": 171.1495,
+  "mean_usd": 0.06,
+  "sharpe": 0.5952,
+  "t": 2.0029,
+  "max_dd_usd": -58.4093,
+  "hit": 0.3336,
+  "dsr": 0.9812,
+  "psr0": 0.9812
+ },
+ "costs": {
+  "slip_0_ticks": 0.897,
+  "slip_1_ticks": 0.595,
+  "slip_2_ticks": 0.301,
+  "slip_3_ticks": 0.013
+ },
+ "regimes": {
+  "calm": 0.498,
+  "normal": 0.53,
+  "volatile": 0.816
+ },
+ "by_year": {
+  "2014": 0.02,
+  "2015": -0.91,
+  "2016": 0.31,
+  "2017": -0.47,
+  "2018": 1.04,
+  "2019": 1.0,
+  "2020": -0.27,
+  "2021": 1.5,
+  "2022": 1.97,
+  "2023": 0.65,
+  "2024": 1.4,
+  "2025": 0.68
+ },
+ "stability_grid_sharpe": {
+  "5|opposite": 0.436,
+  "5|mid": 0.626,
+  "10|opposite": 0.133,
+  "10|mid": 0.314,
+  "15|opposite": 0.403,
+  "15|mid": 0.642,
+  "20|opposite": 0.383,
+  "20|mid": 0.316,
+  "30|opposite": 0.296,
+  "30|mid": 0.231,
+  "45|opposite": -0.001,
+  "45|mid": 0.019,
+  "60|opposite": 0.075,
+  "60|mid": 0.146
+ },
+ "mc_1y": {
+  "maxdd_R_p50": -19.47,
+  "maxdd_R_p95": -35.95,
+  "pnl_R_p5": -20.28,
+  "pnl_R_p50": 14.47,
+  "p_losing_year": 0.258
+ },
+ "sharpe_ci95": [
+  0.09,
+  1.07
+ ],
+ "min_track_record_days": 1784
+}
