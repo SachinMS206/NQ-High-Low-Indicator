@@ -1,0 +1,31 @@
+{
+ "sessions": 350,
+ "T1_candidate": {
+  "days": 350.0,
+  "trades": 350.0,
+  "total_usd": 4.4954,
+  "mean_usd": 0.0128,
+  "sharpe": 0.1431,
+  "t": 0.1687,
+  "max_dd_usd": -24.7701,
+  "hit": 0.3543,
+  "dsr": 0.5676,
+  "psr0": 0.5676
+ },
+ "T1_pass": true,
+ "T1_sharpe_ci95": [
+  -1.1,
+  1.17
+ ],
+ "T2_sharpe_slip2": 0.058,
+ "T3_coverage_85": {
+  "up": 0.914,
+  "down": 0.869,
+  "pass": false
+ },
+ "T4_r2": {
+  "0930_only": 0.277,
+  "with_opening_range": 0.291
+ },
+ "T4_pass": true
+}

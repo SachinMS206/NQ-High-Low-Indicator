@@ -13,7 +13,80 @@ needed. v2 was designed on 2012-2019 data only. The design and pass marks were t
 **committed before scoring 2020-2026** ([pre-registration](PREREGISTRATION.md)). All
 results below for 2020-2026 come from a single run, and failures are reported alongside passes.
 
-## Results on the test period (2020-01 to 2026-11, 1,718 sessions, never used in design)
+## v3: hunting for a trading edge (December 2026)
+
+v2 produced a well-calibrated forecast but no proven trading edge. v3 tried hard to find one, then
+tested whatever came out as strictly as a systematic desk would. **Verdict: no strategy survives once
+every attempt is counted.** The 10:00 forecast update is a small, real improvement. The best idea, an
+opening-range breakout, shows a weak effect that depends on the volatility regime and is too small to
+confirm with the data available.
+
+**Design.** The rules were designed on 2010 to June 2025 only and committed to GitHub
+([pre-registration](PREREGISTRATION_v3.md)). They were then scored once on July 2025 to November 2026,
+350 sessions v3 had never been tested on.
+
+**What was tried (27 new variants, 37 including v2's):**
+- opening-range breakouts: ranges of 5/15/30 minutes, different stops and exits;
+- intraday momentum (the morning move predicting the last half hour), plus its reverse;
+- v2's levels re-forecast at 10:00 using the opening range;
+- filters on compression and on the volatility regime.
+
+Every variant pays the same costs, and every trade is sized to the same risk.
+
+![trials](charts/v3_trials.png)
+
+| Test | Result |
+|---|---|
+| Best single variant vs. the luck bar | Sharpe 0.64. With 37 tries, the best Sharpe expected from luck alone is about 1.13 (deflated Sharpe 0.05). **Fail** |
+| Probability of backtest overfitting (CSCV, 16 blocks) | 42% across all 27 variants; 22% within the breakout family. |
+| Intraday momentum on NQ | Morning and last-half-hour returns are uncorrelated (0.03). Loses after costs; the reverse fails at 1 tick of slippage. |
+| 10:00 forecast vs 09:30 | Out-of-sample R² of the rest-of-day range 0.529 → 0.559 (design), 0.277 → 0.291 (holdout). **Pass**, small |
+| 10:00 levels calibrated on the holdout | 85% level held on 91.4% (up) and 86.9% (down) of days: the upside is too wide. **Fail** |
+
+**The candidate taken to the holdout** was an equal-weight blend of the six breakout variants that exit
+at the close. It was picked as a family, not the best single variant, to limit selection bias.
+
+| | Design period (2014 to Jun 2025) | Holdout (Jul 2025 to Nov 2026) |
+|---|---|---|
+| Sharpe (after 1 tick slippage) | 0.60 (t = 2.0; bootstrap 95% CI 0.09 to 1.07) | 0.14 (t = 0.2; CI −1.1 to 1.2) |
+| at 2 ticks slippage | 0.30 | 0.06 |
+| by volatility regime | calm 0.50 · normal 0.53 · volatile 0.82 | — |
+| losing years | 2015, 2017, 2020 | — |
+
+![equity](charts/v3_candidate_equity.png)
+
+**Why it isn't an edge yet:**
+- The effect is real enough to be positive in most variants, with ranges up to 30 minutes and in most
+  years since 2018.
+- It is about the size that 37 attempts could produce by chance.
+- It vanishes at 3 ticks of slippage.
+- Confirming a Sharpe of 0.6 at 95% confidence needs about 1,780 sessions (7 years) of live
+  results; the holdout has 350.
+- Simulating a year by bootstrap: the median worst drawdown is 19 R, a 1-in-20 year loses 36 R from
+  the peak, and 26% of years lose money.
+
+![stability](charts/v3_stability.png)
+![costs](charts/v3_costs.png)
+![pbo](charts/v3_pbo.png)
+
+**Reproduce:**
+```bash
+python3 src/v3_data.py       # sessions, opening range, realised volatility, outcomes
+python3 src/v3_run_dev2.py   # every variant on the design period
+python3 src/v3_robust.py     # forecast skill, costs, regimes, stability, Monte Carlo, minimum track record
+python3 src/v3_holdout.py    # the one-time holdout scoring
+python3 src/v3_report.py     # charts
+```
+Execution rules are in `src/v3_sim.py` and tested in `tests/test_v3.py`:
+- stop-order fills 1 tick through the level, plus 1 tick of slippage;
+- if the stop and the target both trade in the same minute, the stop is taken first;
+- days where both sides trigger in the same minute are skipped;
+- $2.50 commission per side.
+
+There were no deviations from the pre-registration: the chart script and tests were added after the
+holdout run.
+
+## v2 results on the test period (2020-01 to 2026-11, 1,718 sessions, never used in design)
 
 | Pre-registered test | Result | Verdict |
 |---|---|---|
