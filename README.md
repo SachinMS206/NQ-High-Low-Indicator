@@ -1,6 +1,6 @@
 # NQ High/Low of Day levels, v2
 
-[![tests](https://github.com/SachinMS206/NQ-High-Low-Model/actions/workflows/tests.yml/badge.svg)](https://github.com/SachinMS206/NQ-High-Low-Model/actions/workflows/tests.yml)
+[![tests](https://github.com/SachinMS206/NQ-High-Low-Indicator/actions/workflows/tests.yml/badge.svg)](https://github.com/SachinMS206/NQ-High-Low-Indicator/actions/workflows/tests.yml)
 
 At 09:30 each day this model sets six levels for Nasdaq-100 futures (NQ): a **pivot**, an
 **extreme** and a **stop** level above and below the open. Each level comes with a
