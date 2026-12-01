@@ -317,7 +317,7 @@ def simulate_breakout(mins, s, trig_up, trig_dn, stop_up, stop_dn, tgt_up, tgt_d
             pts = sign * (exit_px - entry)
             usd = pts * POINT_VALUE - 2 * COMMISSION
             trades.append(dict(date=d, side=side, entry=entry, exit=exit_px, how=how, pts=pts, usd=usd,
-                               r=usd / (abs(entry - stop) * POINT_VALUE)))
+                               r=usd / (abs(entry - stop) * POINT_VALUE) if entry != stop else np.nan))
     return pd.DataFrame(trades)
 
 

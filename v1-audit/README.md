@@ -1,12 +1,13 @@
-# High/Low of Day indicator: an independent check
+# High/Low of Day indicator v1: an independent check
+
+> v1 has been replaced by [v2](../), which was rebuilt from scratch and pre-registered. This folder is kept as the record of the check that led to the rebuild.
 
 I co-developed an indicator for Nasdaq-100 futures (NQ) that sets daily levels where the
 day's high or low is likely to form. Its backtest says that on **91.7%** of 4,727 days at
 least one level caught the high or the low. This folder tests that number with public data
 and simple benchmarks.
 
-The indicator's formulas stay private (they are co-owned and still traded). What is public
-here is its day-by-day outcome record (`results/indicator_outcomes.csv`: caught the high?
+v1's formulas are not available. What is public here is its day-by-day outcome record (`results/indicator_outcomes.csv`: caught the high?
 caught the low?) and everything needed to check it.
 
 ## What I found
@@ -47,8 +48,9 @@ exact window is the one number this study cannot see. It is the next thing to pu
 
 **4. The "lots of boxes" objection, quantified.** Random levels spread around the open reach
 91.7% once there are about **20 of them** at a ±0.10 ATR window, or about **40** at ±0.05.
-The indicator's dashboard shows many zones, but the published hit rate is for its four
-scored levels; at four random levels the rate is 10-43% depending on the window.
+At four random levels the rate is 10-43%, depending on the window. How many levels v1's hit
+rate counted cannot be recovered from its outcome file, which is one reason v2 was rebuilt
+with a fixed, published level set.
 
 ![random levels](charts/random_levels.png)
 

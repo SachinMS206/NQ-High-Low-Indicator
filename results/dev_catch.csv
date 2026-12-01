@@ -1,0 +1,7 @@
+,method,hod,lod,either
+0,v2 levels,0.3773,0.2893,0.5341
+1,yesterday's high/low,0.2681,0.2458,0.4441
+2,floor pivots,0.3399,0.2833,0.5240
+3,"open +/- 0.5, 1.0 ATR",0.2352,0.2124,0.4163
+4,overnight high/low,0.3758,0.3349,0.5751
+5,4 random levels (avg of 20 draws),0.2344,0.2297,0.4212

@@ -1,0 +1,7 @@
+,model,side,pinball_bp,cov_0.10,cov_0.50,cov_0.85,cov_0.97
+0,v2 (HAR-X vol + conditional shape),up,11.3693,0.0961,0.4856,0.8397,0.9504
+1,v2 (HAR-X vol + conditional shape),dn,14.8620,0.1199,0.4997,0.8412,0.9570
+2,v2 without shape model,up,11.5158,0.1032,0.5008,0.8462,0.9616
+3,v2 without shape model,dn,14.8252,0.1017,0.5083,0.8462,0.9550
+4,ATR14 x historical quantiles,up,12.1045,0.1052,0.4967,0.8563,0.9621
+5,ATR14 x historical quantiles,dn,15.2045,0.1047,0.5089,0.8508,0.9616
