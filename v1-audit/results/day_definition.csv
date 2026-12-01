@@ -1,0 +1,3 @@
+definition,days_in_data,matched,backtest_only
+calendar day (00:00-24:00 ET),4702,4701,0
+CME session (18:00 ET open),3904,3904,797

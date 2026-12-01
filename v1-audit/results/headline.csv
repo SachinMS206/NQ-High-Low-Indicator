@@ -1,0 +1,6 @@
+,days,hod,lod,either
+all rows (as on CV),4727.0000,0.5909,0.6605,0.9169
+rows with a date,4701.0000,0.5905,0.6590,0.9164
+weekday rows only (Mon-Fri),3927.0000,0.5834,0.6957,0.9203
+Sunday-evening rows only,774.0000,0.6266,0.4729,0.8966
+last 90 dated rows,90.0000,0.5556,0.7444,0.9111
