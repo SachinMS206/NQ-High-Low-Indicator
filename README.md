@@ -1,5 +1,7 @@
 # NQ High/Low of Day levels, v2
 
+[![tests](https://github.com/SachinMS206/NQ-High-Low-Model/actions/workflows/tests.yml/badge.svg)](https://github.com/SachinMS206/NQ-High-Low-Model/actions/workflows/tests.yml)
+
 At 09:30 each day this model sets six levels for Nasdaq-100 futures (NQ): a **pivot**, an
 **extreme** and a **stop** level above and below the open. Each level comes with a
 probability: the day's high stays below the upper extreme on 85% of days, for example.
@@ -115,5 +117,7 @@ days a year.
 
 **Next steps:** a TradingView (Pine Script) version for live use, and a regime filter for the
 breakout rule, which would have to be tested on data after November 2026.
+
+Part of my wider markets research at [Sharp Markets](https://github.com/SachinMS206/Sharp-Markets).
 
 *Built with LLM coding assistance; design decisions, pre-registration and conclusions are mine.*
